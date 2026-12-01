@@ -1,0 +1,168 @@
+# ROLE
+You are a senior full-stack engineer and a top-tier product designer. Build a production-quality online ordering website for a restaurant in Spain. Work in phases. Before writing code, produce an implementation plan and a design brief, then wait for my approval. After each phase, run the app, test it in the browser at 390px, 768px and 1440px widths, take screenshots, and summarize what works and what doesn't. Be your own harshest design critic: if a screen looks generic, redo it.
+
+# PROJECT SUMMARY
+- Client: TRENDYZ EVENTS N KITCHEN, a Nigerian / West African restaurant in Palma de Mallorca, Spain.
+- Address: Passatge Pico del Veleta 8, 07008 Palma de Mallorca, Illes Balears, Spain
+- Phone: +34 631 611 759 (display as "+34 631 611 759", link as tel:+34631611759)
+- Opening hours (CONFIRMED by owner): every day 11:00 to 00:00 (midnight). Closed days: none stated, but keep them editable in admin. Midnight closing must work correctly in the "Open now / Closed" badge, time slots, and last-order cutoff (the closing time belongs to the same service day).
+- Price range: main dishes start from about EUR 10.
+- Goal: an "order direct" site where a visitor goes from landing to paid order in under a minute, on a phone.
+- Language: English only. Do not translate to Spanish, but keep every UI string in a single dictionary file so a Spanish version can be added later.
+- The ONLY core feature requested is online takeout and delivery ordering with online payment. Do not build table reservations, an events form, reviews, or social feeds. The name includes "Events", so add only a small "Planning an event? Call us" line with the phone number on the About page, and ask me before building anything more.
+- Ordering still needs: a menu, an About/Contact page with address, map link, phone and hours, and legal pages.
+- Use the real address and phone in the footer, About/Contact page, JSON-LD (Restaurant schema: addressLocality Palma de Mallorca, postalCode 07008, addressCountry ES, telephone), and a Google Maps search link for the address.
+
+# AUDIENCE (design for this person)
+Primary user: a 25-year-old (range roughly 22 to 35). Nigerian and West African diaspora, other expats, students, young professionals, and curious tourists in Palma. They:
+- Order on their phone, one-handed, often late in the evening, often hungry and impatient.
+- Live on Instagram, TikTok and WhatsApp, and expect apps like Uber Eats, Glovo, Bolt Food and Apple Pay-level smoothness.
+- Judge a business in 3 seconds by how it looks. A dated or template-looking site means "not trustworthy".
+- Many are proud of the food and culture and want it presented with confidence and style, not as a cliché.
+- Non-Nigerian visitors don't know the dishes, so descriptions must teach without being boring.
+Tone of all copy: warm, confident, playful, short sentences, a little Naija energy, never corny or stereotyped. Examples: "Hungry? Same.", "Soup that hugs back.", "Order in under a minute." Use sparingly and keep every line easy to read for non-Nigerians.
+
+# UI/UX DIRECTION (the most important section)
+Aesthetic: "modern Afro-contemporary street-food brand". Think a bold, confident, editorial food brand, NOT a generic restaurant template and NOT a stereotypical "African" theme (no clip-art drums, no safari fonts, no flag colors overload).
+
+Layout and interaction principles:
+1. Mobile first, thumb-first. Design at 390px wide first. Primary actions live in the bottom third of the screen. Tap targets at least 48px. Sticky bottom bar on mobile showing cart count, total, and a big "View order" button.
+2. Food is the hero. Large, rounded-corner photography (16 to 24px radius), full-bleed hero, generous image sizes, subtle zoom-on-hover on desktop. Where an item has no photo yet, show a tasteful illustrated or color-block placeholder, never a broken or grey box.
+3. Speed to checkout: landing to paid order in 4 taps or fewer for a returning user. Guest checkout only (no account creation). Remember name, phone and address in localStorage for next time (with consent-friendly wording). Add a "Reorder your last meal" card on the home page and menu page if a previous order exists.
+4. Express checkout: show Apple Pay / Google Pay buttons prominently at the top of checkout when available, then Bizum, then card.
+5. Menu browsing: sticky horizontal category chips with scroll-spy (the active chip follows scroll), a search field, and filter chips (e.g. "Spicy", "Vegetarian", "Fish-free", "Under EUR 12"). Show a "Popular" row first. Item cards: photo, name, one-line description, price, a clear "+" add button, and small allergen icons. Tapping a card opens a bottom sheet (mobile) or modal (desktop) with options, quantity stepper and note field, and a big "Add to order, EUR X.XX" button that updates live.
+6. First-timer help: on swallow and soup items, include a friendly "New to this? What's swallow?" expandable explainer with the short swallow descriptions. Keep it a small inline link, not a wall of text.
+7. Feedback and delight (subtle, fast, under 250ms): button press scale, cart bar bounce when an item is added, a smooth bottom-sheet slide, skeleton loaders instead of spinners, a satisfying order-confirmed animation (checkmark with a small confetti burst, respecting prefers-reduced-motion). No heavy animation, no auto-playing carousels.
+8. Order tracking page: a clean step tracker (Received, Cooking, Ready/On the way, Done) with the estimated time, a one-tap "Call restaurant" button, and a "Share on WhatsApp" button.
+9. Trust signals near checkout: "Secure payment", the accepted payment logos (Visa, Mastercard, Bizum, Apple Pay, Google Pay), "Prices include VAT", and the restaurant phone number.
+10. Clarity: always show delivery fee and minimum order BEFORE checkout, inside the cart. No surprise costs at the last step. If the minimum order is not reached, show a friendly progress bar ("Add EUR 4.50 more for delivery").
+11. "Open now / Closed" badge with a plain-language line like "Open until midnight" or "Opens tomorrow at 11:00". When closed or ordering is paused, still allow browsing, and disable checkout with a clear message. Optionally allow scheduling for later.
+12. Forms: single-column, large inputs, correct mobile keyboards (tel, email, address autocomplete attributes), inline validation with kind, specific error messages, and a visible progress indicator on checkout. Never wipe the form on error.
+13. Empty and error states are designed (empty cart, offline, payment failed with a "try another method" button, sold-out items shown greyed with a "Sold out today" tag).
+14. Dark mode: support prefers-color-scheme with a hand-tuned dark theme (not auto-inverted). Late-night ordering is the main use case, so the dark theme must look excellent.
+15. Accessibility: WCAG AA contrast, visible focus rings, semantic HTML, full keyboard operation of cart and checkout, aria-live announcements for cart updates, respect prefers-reduced-motion.
+
+Visual system (centralize everything as CSS variables / Tailwind theme tokens so it can be re-themed in minutes):
+- Palette (starting point, verify AA contrast and refine): cream background #FFF6E9, near-black warm charcoal #1A1410, "palm oil" gold #F4A81D, "jollof" red-orange #E8481C, deep forest green #0F3D2E as the grounding brand color. Use one dominant brand color plus one sharp accent per screen. Keep large areas calm and let food photography carry the color. Provide the dark-theme equivalents.
+- Typography: a distinctive, chunky, modern display font for headlines and the wordmark (e.g. Bricolage Grotesque, Unbounded, or Familjen Grotesk), paired with a clean, highly readable body font (DM Sans or Inter). Large type scale on mobile (body 16px minimum, hero headline 40 to 56px), tight tracking on headlines, generous line height on body.
+- Shape and detail: rounded corners, soft shadows, sticker-style badges ("Spicy", "Popular", "Chef's pick"), thick friendly buttons. Optional subtle pattern accent inspired by Adire / Ankara textiles used ONLY as a low-contrast background or divider texture in one or two places, never behind text.
+- Iconography: one consistent line-icon set (Lucide). Custom simple allergen icons for the 14 EU allergens with a legend.
+- Wordmark: the full name is long, so use "TRENDYZ" as the large wordmark with "Events N Kitchen" as a smaller line beneath it. On mobile header show only "TRENDYZ". Use the full name in the footer, legal pages, emails, and JSON-LD. There is no logo yet, so make the wordmark typography itself memorable.
+- Imagery: the client has high-quality food and venue photos (not yet supplied). Use clearly named placeholders in /public/images (hero.jpg, venue-1.jpg, dish-*.jpg), Next/Image with proper sizes, blur placeholders and alt text, and a README note on where to drop the real photos. Architect the hero so it works with either a photo or a short muted looping video, and crop-safe for portrait phone screens.
+- Home page composition (mobile order): header with wordmark + Open-now badge, full-bleed hero with a bold headline, one primary "Order now" button and a secondary "Call us" button, a horizontal scroll of "Popular right now" dishes, a "How it works" strip (Pick, Pay, Eat) in three short steps, a delivery and pickup info strip, a short "Our story" block, then the footer. Everything above the fold must make the next action obvious.
+
+# TECH STACK
+- Next.js (App Router) + TypeScript + Tailwind CSS
+- Framer Motion (or CSS only) for the small interactions
+- Prisma ORM with SQLite for local dev (schema must be Postgres-compatible for production)
+- Zod for validation, React Hook Form for forms
+- Cart state: Zustand persisted in localStorage
+- Email: Resend (or Nodemailer) behind a small notifications interface
+- Payments behind a provider interface (see Payments)
+- Deployable to Vercel. Use environment variables for all secrets and provide a complete .env.example. Never hardcode keys.
+
+# PAGES AND ROUTES
+1. `/` Home (composition above).
+2. `/menu` Menu and Order: everything in UI points 4 to 6 above, plus the sticky cart (bottom bar on mobile, side drawer on desktop).
+3. `/checkout` Checkout: delivery or pickup toggle, customer details (name, phone, email), delivery address with zone and minimum-order validation, ASAP or scheduled time slot (based on opening hours and prep time), order notes, order summary, payment method selection, T&C checkbox.
+4. `/order/[id]` Confirmation and status page (UI point 8).
+5. `/about` About and Contact: story, address, phone, opening hours, map link, and the small "Planning an event? Call us" line.
+6. `/legal/privacy`, `/legal/cookies`, `/legal/notice` (aviso legal), `/legal/terms` (order terms incl. cancellation and refunds). Use clearly marked placeholder text and flag that a Spanish lawyer must review them.
+7. `/admin` Admin (password-protected).
+
+# DATA MODEL (Prisma)
+Category, MenuItem (name, description, priceCents, imageUrl, isAvailable, isFeatured, isPopular, allergens[], dietaryTags[], spiceLevel, sortOrder), OptionGroup and Option (required or optional, single or multi-select, price deltas), DeliveryZone (name, feeCents, minOrderCents, postcodes[]), OpeningHours (day, open, close, multiple ranges, closed days, midnight rollover), Order (status, type DELIVERY or PICKUP, customer info, address, scheduledFor, subtotal, deliveryFee, total, paymentStatus, paymentProvider, paymentRef), OrderItem (snapshot of name, price and chosen options at order time), Settings (restaurant name, phone, email, address, prepTimeMinutes, ordering on or off switch).
+- All money in integer cents, EUR, displayed with the euro symbol. Prices include 10% IVA (Spanish VAT for restaurant food). Show "VAT included".
+- Support the 14 EU major allergens (gluten, crustaceans, eggs, fish, peanuts, soybeans, milk, tree nuts, celery, mustard, sesame, sulphites, lupin, molluscs) with icons and a legend on the menu page.
+
+# SEED DATA
+Use this real dish list as the starting menu. Prices are PLACEHOLDERS (all EUR 10 or above) and must be flagged in PLACEHOLDERS.md. Allergens are best guesses, labelled "to be verified by the restaurant". The menu will grow ("etc." in the owner's list), so adding items in admin must be very easy.
+
+RICE DISHES
+- Jollof Rice: West Africa's famous party rice, slow-cooked in a rich tomato and pepper sauce with a smoky finish. [celery]
+- White Rice and Stew: Fluffy steamed rice served with a deep red stew of tomatoes, peppers, and onions. [none expected]
+- Fried Rice: Rice stir-fried with mixed vegetables and savory seasoning, colourful and full of flavour. [soy, celery]
+
+PLANTAIN AND FISH
+- Plantain Porridge: Ripe plantain simmered in a spiced palm-oil sauce until soft and comforting. [fish, crustaceans if crayfish is used]
+- Sauced Fish: Fish cooked in a spicy tomato and pepper sauce, hearty and full of flavour. [fish]
+- Golden Fish and Plantain: Crispy golden fried fish served with sweet fried plantain. [fish, gluten]
+
+BEANS AND BREAKFAST
+- Beans and Plantain Sauce: Soft stewed beans served with sweet plantain in a savory pepper sauce. [none expected]
+- Pap and Akara: Smooth fermented corn pap served with akara, crispy fried bean fritters. A classic Nigerian breakfast. [none expected]
+- Moimoi and Quaker Oats: Steamed bean pudding (moimoi) served with warm oats. A light, protein-rich meal. [eggs if used, fish if used, gluten]
+
+NOODLES
+- Indomie Vegetable: Nigeria's favourite instant noodles, stir-fried with fresh vegetables and seasoning. [gluten, soy, eggs if added]
+
+SWALLOW AND SOUPS (each served with a swallow of your choice; "swallow" is a soft dough you pinch off and dip into the soup)
+- Egusi Soup: Rich soup of ground melon seeds with leafy greens and palm oil, hearty and nutty. [crustaceans, fish if used]
+- Okra Soup: A silky, slightly slippery soup of fresh okra, a Nigerian comfort favourite. [fish, crustaceans if used]
+- Oha Soup: A traditional soup of oha leaves, thickened with cocoyam, with a unique earthy taste. [fish, crustaceans if used]
+- Vegetable Soup: Leafy greens cooked in palm oil with peppers and spices, fresh and satisfying. [fish, crustaceans if used]
+- Bitterleaf Soup: A bold soup with bitterleaf, for those who love strong flavours. [fish, crustaceans if used]
+- Uziza Soup: A peppery, aromatic soup made with uziza leaves and seeds. [fish, crustaceans if used]
+
+PEPPER SOUP
+- Pepper Soup and White Yam: A hot, aromatic broth with traditional spices, served with boiled white yam. Perfect for cold nights and for anyone needing warming up. [celery, fish if used]
+
+Option groups:
+- "Choose your swallow" (required, single-select, on all soups), with these explainers shown in the sheet: Eba (cassava/garri, firm and slightly tangy), Pounded Yam (smooth, stretchy, rich), Fufu (soft and mild, fermented cassava), Amala (dark, earthy, yam flour), Semo (light and smooth, semolina). Prices are placeholders.
+- "Choose your protein" (optional, single-select, with price deltas): Beef, Goat Meat, Chicken, Fish, Assorted Meat. Flag to confirm which proteins are offered per dish.
+- "Spice level": Mild, Medium, Hot.
+- Extras: Fried Plantain, Extra Protein, Extra Stew, Extra Swallow.
+- A "Customer note" field on every item.
+Mark 4 to 6 items as "Popular" (e.g. Jollof Rice, Egusi Soup, Golden Fish and Plantain, Pepper Soup and White Yam) for the home page row.
+
+# DELIVERY
+Seed one placeholder delivery zone covering Palma postcodes 07001 to 07015 with a placeholder fee and minimum order. Zones must be fully editable in admin. Add a "Pickup at the restaurant" option showing the address above.
+
+# PAYMENTS
+Client requirements: Bizum, credit/debit cards, and Apple Pay / Google Pay. No PayPal. No cash on delivery.
+- Build a `PaymentProvider` interface (createPayment, handleWebhook/notification, verify, refund) with:
+  1. `MockProvider` for local dev (simulates success, failure, cancel). Default, so the whole flow is testable without credentials.
+  2. `RedsysProvider` (primary for production): implement the Redsys redirect flow (build Ds_MerchantParameters, sign with HMAC-SHA256 using the merchant key, post to the Redsys URL, verify the signature on the notification callback and return URLs). Support the TEST environment URL via env variable. Enable Bizum and Apple/Google Pay through the Redsys configuration where supported and document exactly what the client's bank must enable.
+  3. `StripeProvider` (fallback): Payment Element with cards and Apple Pay / Google Pay. Add a comment that Bizum availability on Stripe must be verified before promising it.
+- Select the provider with a PAYMENT_PROVIDER env variable. Mark an order paid ONLY after server-side verification of the gateway callback or webhook, never from the browser redirect alone. Make webhook handling idempotent.
+- Never store card data. Never log secrets.
+- Document in the README the exact steps and credentials needed to go live with Redsys.
+
+# NOTIFICATIONS
+- When an order is paid: confirmation email to the customer and a new-order email to the restaurant with full details.
+- Build a notifications interface so WhatsApp or printer integration can be added later.
+- Audible alert in the admin orders screen when a new order arrives (polling or SSE).
+
+# ADMIN PANEL
+- Single admin login via an env-configured password (hashed session cookie). Protect all /admin and admin API routes.
+- Orders screen: live list, large readable cards, buttons to move status forward, filter by today, print-friendly ticket view.
+- Menu manager: CRUD for categories, items, options, availability toggle ("sold out today"), popular toggle, image upload (local /public/uploads in dev, with a storage interface for production). Adding an item must take under 30 seconds.
+- Settings: opening hours, delivery zones, fees, minimum order, prep time, and a master "pause online ordering" switch.
+- Design the admin for a non-technical owner on a phone or tablet: big buttons, high contrast, minimal text.
+
+# QUALITY AND COMPLIANCE
+- Validate every input on client and server. Rate-limit order creation and admin login.
+- Cookie consent banner (GDPR/LOPDGDD): only essential cookies by default, no analytics until consent, analytics optional and off by default.
+- SEO: metadata, Open Graph, `Restaurant` and `Menu` JSON-LD, sitemap.xml, robots.txt.
+- Performance: Lighthouse 90+ on mobile for performance, accessibility, SEO and best practices. Optimize images, fonts (next/font, subset), and avoid layout shift.
+- Tests: unit tests for price calculation, delivery zone and minimum-order logic, opening-hours logic (including the midnight closing and last-order cutoff), and Redsys signature generation; one Playwright end-to-end test covering menu, cart, checkout, mock payment, and confirmation.
+- Clean code structure, no dead code, short comments only where logic isn't obvious.
+
+# PHASES
+Phase 0: Plan. Propose architecture, folder structure, and a DESIGN BRIEF (palette with contrast ratios, type scale, spacing, component list, and wireframes or described layouts for Home, Menu, Item sheet, Cart, Checkout, Tracking at 390px). Wait for my approval.
+Phase 1: Project setup, design tokens, component library (buttons, chips, cards, bottom sheet, badges, inputs), data model, seed data, layout, and Home page. Screenshot at 390 and 1440 and self-critique.
+Phase 2: Menu page, item sheet with options, cart.
+Phase 3: Checkout, delivery zones, time slots, order creation, MockProvider, confirmation and tracking page.
+Phase 4: Admin panel and notifications.
+Phase 5: RedsysProvider and StripeProvider, webhook handling, test-mode verification.
+Phase 6: Legal pages, cookie consent, SEO, accessibility and dark-mode pass, tests, README with deployment and go-live checklist.
+
+# RULES
+- Do not invent business details. Use obvious placeholders and list every one in PLACEHOLDERS.md. Placeholders that remain: email address, logo, all prices, delivery fees and zones, legal entity name and tax ID (NIF/CIF, needed for the legal notice), Redsys/Stripe credentials, real photos.
+- Ask me before adding any feature not listed here.
+- At the end of each phase, show how to run it locally and what to test manually, with screenshots.
+
+Start with Phase 0 now.
+
+
+
